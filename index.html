@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- D3.js CDN -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <h1>Personal Finance Dashboard</h1>
+        <div class="dashboard-controls">
+            <!-- Currency selector removed -->
+            <button id="undo-btn">Undo</button>
+            <button id="redo-btn">Redo</button>
+            <button id="clear-btn">Clear All</button>
+            <button id="save-plan-btn">Save Plan</button>
+            <button id="save-pdf-btn">Save as PDF</button>
+            <select id="plans-list"></select>
+            <button id="load-plan-btn">Load Selected Plan</button>
+        </div>
+        <div class="charts">
+            <div class="chart-section">
+                <h2>Expenses</h2>
+                <form id="expense-form" class="input-form">
+                    <input type="text" id="expense-category" placeholder="Category" required>
+                    <input type="number" id="expense-amount" placeholder="Amount" min="0" required>
+                    <button type="submit">Add Expense</button>
+                </form>
+                <div id="expenses-chart"></div>
+            </div>
+            <div class="chart-section">
+                <h2>Income</h2>
+                <form id="income-form" class="input-form">
+                    <input type="text" id="income-source" placeholder="Source" required>
+                    <input type="number" id="income-amount" placeholder="Amount" min="0" required>
+                    <button type="submit">Add Income</button>
+                </form>
+                <div id="income-chart"></div>
+            </div>
+            <div class="chart-section">
+                <h2>Savings Goals</h2>
+                <form id="savings-form" class="input-form">
+                    <input type="text" id="savings-goal" placeholder="Goal Name" required>
+                    <input type="number" id="savings-saved" placeholder="Saved" min="0" required>
+                    <input type="number" id="savings-target" placeholder="Target" min="1" required>
+                    <button type="submit">Add Goal</button>
+                </form>
+                <form id="add-to-savings-form" class="input-form">
+                    <select id="add-to-savings-select"></select>
+                    <input type="number" id="add-to-savings-amount" placeholder="Add Amount" min="1" required>
+                    <button type="submit">Add to Goal</button>
+                </form>
+                <div id="savings-chart"></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
